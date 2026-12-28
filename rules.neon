@@ -1,0 +1,17 @@
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoBooleanParametersOrProperties\NoBooleanClosureParametersRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoBooleanParametersOrProperties\NoBooleanFunctionParametersRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoBooleanParametersOrProperties\NoBooleanMethodParametersRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoBooleanParametersOrProperties\NoBooleanPropertiesRule
+        tags:
+            - phpstan.rules.rule
