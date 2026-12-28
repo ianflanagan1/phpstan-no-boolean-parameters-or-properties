@@ -38,11 +38,13 @@ final readonly class BooleanType
 
     /**
      * Whether it is an array or one of PHP's own iterables. An array shape isn't one, since it names
-     * what each of its values is, nor is a class of the project's, whose name does the same.
+     * what each of its values is, nor is a class of the project's, whose name does the same. Nor is one
+     * that holds only true, such as `array<string, true>`: it is a set of its keys, and the true
+     * says nothing that could be misread.
      */
     private static function isCollection(Type $type): bool
     {
-        if (! $type->isIterable()->yes() || $type->isConstantArray()->yes()) {
+        if (! $type->isIterable()->yes() || $type->isConstantArray()->yes() || $type->getIterableValueType()->isTrue()->yes()) {
             return false;
         }
 

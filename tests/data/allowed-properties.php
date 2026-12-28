@@ -38,6 +38,9 @@ final class OtherProperties
     /** @var array<string, int|bool> */
     private array $settings = [];
 
+    /** @var array<string, true> */
+    private array $seen = [];
+
     private int|bool $either = 1;
 
     private $untyped = false;

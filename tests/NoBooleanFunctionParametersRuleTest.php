@@ -19,6 +19,8 @@ final class NoBooleanFunctionParametersRuleTest extends RuleTestCase
         $this->analyse([__DIR__ . '/data/functions.php'], [
             self::parameter(7, 'urgent', 'is a boolean'),
             self::parameter(14, 'answers', 'holds booleans'),
+            self::parameter(26, 'trueOrNull', 'holds booleans'),
+            self::parameter(30, 'flag', 'is a boolean'),
         ]);
     }
 

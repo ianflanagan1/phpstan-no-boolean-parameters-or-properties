@@ -61,6 +61,10 @@ final class Allowed
      * @param Closure(string, list<int>): void $callback
      * @param array<string, mixed> $row
      * @param Closure $anyFunction
+     * @param array<string, true> $set
+     * @param array<string, non-empty-array<int, true>>|null $sets
+     * @param iterable<true> $iterableOfTrue
+     * @param Closure(array<string, true>): void $passedASet
      */
     public function parameters(
         Closure $predicate,
@@ -79,6 +83,10 @@ final class Allowed
         $untyped,
         iterable $items,
         Toggles $invokable,
+        array $set,
+        ?array $sets,
+        iterable $iterableOfTrue,
+        Closure $passedASet,
     ): bool {
         return true;
     }

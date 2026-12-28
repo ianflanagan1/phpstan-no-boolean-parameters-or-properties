@@ -22,7 +22,7 @@ Requires PHP 8.3+ and PHPStan 2.4+.
 A parameter or property whose type is boolean, by its native type or its PHPDoc. A type is boolean when it is:
 
 - `bool`, `true` or `false`, or one of them or `null`
-- an array or one of PHP's own iterables of them, at any depth: `list<bool>`, `array<string, bool>`, `Generator<int, bool>`, and a set written as `array<string, true>`
+- an array or one of PHP's own iterables of them, at any depth: `list<bool>`, `array<string, bool>`, `Generator<int, bool>`
 - a function type that is passed one: `Closure(bool): void`
 
 ```php
@@ -53,6 +53,7 @@ A type that a project's own class or interface declares is reported there, and n
 - a boolean result, `Closure(int): bool` among them
 - a union with a type that isn't boolean, such as `bool|int|string`, and an array shape, which names each value it holds
 - a parameter or property of a template type whose bound isn't boolean, whatever a use binds it to, and a type argument, such as `ImmutableList<bool>`
+- an array or iterable that holds only `true`, such as `array<string, true>`. It is PHP's way to write a set, and its `true` carries no yes or no to misread. This differs on purpose from [go-analyzer-no-boolean-parameters-or-fields](https://github.com/ianflanagan1/go-analyzer-no-boolean-parameters-or-fields), which reports `map[string]bool` used as a set because Go can write `map[string]struct{}`, and PHP has no such type. A bare `true`, `array<string, false>` and `array<string, bool>` are reported.
 - a plain-data class's constructor and properties: a class with a public constructor, only readonly properties and no other method, such as one that holds a JSON request
 - a parameter or property that a class or interface of PHP's or of a package (one in a file under a `vendor/` directory) has, in a class that overrides, implements or redeclares it. A constructor counts only where that one is abstract or an interface's, since PHP holds it to no other.
 - a parameter of a closure passed to a parameter that takes a function, which decides what the closure is passed

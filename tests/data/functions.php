@@ -19,3 +19,14 @@ function isWeekend(int $day): bool
 {
     return $day > 5;
 }
+
+/**
+ * @param array<string, true|null> $trueOrNull
+ */
+function trueOrNull(array $trueOrNull): void                   // reported: null is a second state
+{
+}
+
+function bareTrue(?true $flag): void                           // reported
+{
+}

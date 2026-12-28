@@ -49,7 +49,7 @@ abstract class Parameters
      * @param array<string, list<bool|null>> $nested
      * @param bool $documented
      * @param bool|null $maybe
-     * @param non-empty-array<int, true> $set
+     * @param non-empty-array<int, false> $set
      */
     private function byPhpDoc(
         array $list,                                            // reported
